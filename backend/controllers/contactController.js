@@ -17,13 +17,13 @@ const createContact = async (req, res) =>{
 };
 
 const updateContact = async (req, res)=>{
-    const updated = Contact.findByIdAndUpdate(
+    const updated = await Contact.findByIdAndUpdate(
         req.params.id,
         req.body,
         {new:true}
     );
 
-    res.status(200).json(updateContact);
+    res.status(200).json(updated);
 }
 
 const deleteContact = async (req, res) => {
